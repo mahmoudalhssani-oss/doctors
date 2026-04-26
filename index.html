@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل أطباء حلب - احجز موعدك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Tajawal', sans-serif; background: #f5f7fa; color: #1e293b; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color: white; padding: 2rem 1rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; font-size: 0.9rem; }
+    main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+    .search-box { margin: 1.5rem 0; }
+    .search-box input { width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 1rem; font-family: 'Tajawal', sans-serif; transition: all 0.3s; }
+    .search-box input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    .section-title { font-size: 1.3rem; font-weight: 700; margin: 1.5rem 0 1rem 0; color: #1e293b; }
+    .specialties-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 2rem; }
+    .specialty-card { background: white; padding: 1.25rem; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+    .specialty-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: #2563eb; }
+    .specialty-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .specialty-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .specialty-card p { font-size: 0.85rem; color: #64748b; }
+    .doctors-list { display: flex; flex-direction: column; gap: 1rem; }
+    .doctor-card { background: white; padding: 1.25rem; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .doctor-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #1e293b; }
+    .doctor-card .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .doctor-card .info { font-size: 0.9rem; color: #475569; margin-bottom: 0.5rem; line-height: 1.5; }
+    .doctor-card .buttons { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .btn { flex: 1; padding: 0.75rem; border-radius: 10px; text-align: center; text-decoration: none; font-weight: 500; transition: all 0.3s; border: none; cursor: pointer; font-family: 'Tajawal', sans-serif; }
+    .btn-call { background: #10b981; color: white; }
+    .btn-call:hover { background: #059669; }
+    .btn-whatsapp { background: #25d366; color: white; }
+    .btn-whatsapp:hover { background: #1da851; }
+    .btn-secondary { display: block; width: 100%; background: #f1f5f9; color: #2563eb; margin-top: 0.5rem; font-size: 0.9rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: #64748b; font-size: 0.85rem; margin-top: 3rem; }
+    .no-results { text-align: center; padding: 3rem 1rem; color: #94a3b8; }
+    @media (min-width: 768px) { .specialties-grid { grid-template-columns: repeat(3, 1fr); } header h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>أشهر الأطباء 🤍 Guide of medical services in Aleppo</h1>
+    <p>اضغط على التخصص أو ابحث بالاسم للحجز المباشر</p>
+  </header>
+
+  <main>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="ابحث عن طبيب أو تخصص مثل: عصبية، صدرية...">
+    </div>
+    <h2 class="section-title">التخصصات الطبية</h2>
+    <div id="specialtiesGrid" class="specialties-grid"></div>
+    <h2 class="section-title" id="doctorsTitle">كل الأطباء</h2>
+    <div id="doctorsList" class="doctors-list"></div>
+  </main>
+
+  <footer>
+    <p>🚩@T.Mahmoud_Alhassani | تحديث 2026</p>
+    <p>لإضافة طبيب تواصل معنا</p>
+  </footer>
+
+<script>
+const doctorsData = [
+  {id: 1, name: "د. طاهر فرفوطي", specialty: "عصبية", icon: "🧠", phone: "0944413360", clinic_phone: "", address: "عيادة ضمن المشفى السوري التخصصي بحلب الجديدة + عيادة في الجميلية خلف فروج ذكور", notes: "أخصائي عصبية"},
+  {id: 2, name: "د. سعد كوسا", specialty: "عصبية", icon: "🧠", phone: "0958465928", clinic_phone: "", address: "عيادتو جنب جامع العبارة تماماً", notes: "أخصائي عصبية"},
+  {id: 3, name: "د. طالب أشقر", specialty: "عصبية", icon: "🧠", phone: "2233985", clinic_phone: "2233985", address: "عيادته بالاسماعيلية قدام جامع زكي باشا ومشفى فريشو بعد الساعة 2. صباحاً بمشفى حلب بالفرقان", notes: "أخصائي عصبية"},
+  {id: 4, name: "د. حسن محمد عمران", specialty: "عصبية", icon: "🧠", phone: "0966379093", phone2: "0942270235", clinic_phone: "2214225", address: "الجميلية - مقابل مشفى فريشو", notes: "أخصائي عصبية"},
+  {id: 5, name: "د. قصي عادل حمدان", specialty: "عصبية", icon: "🧠", phone: "2244996", clinic_phone: "2244996", address: "نزلة أدونيس - مقابل صيدلية الأفندي", notes: "أخصائي داخلية عصبية"},
+  {id: 6, name: "د. عبد الله خوري", specialty: "صدرية", icon: "🫁", phone: "0992745737", clinic_phone: "2255444", address: "", notes: "أخصائي صدرية"},
+  {id: 7, name: "د. باسل زينو", specialty: "صدرية", icon: "🫁", phone: "0955541761", clinic_phone: "", address: "", notes: "أخصائي صدرية"},
+  {id: 8, name: "د. دعد طه", specialty: "صدرية", icon: "🫁", phone: "0932546336", clinic_phone: "", address: "", notes: "أخصائية صدرية"},
+  {id: 9, name: "د. هيثم قربي", specialty: "صدرية", icon: "🫁", phone: "0933616838", clinic_phone: "", address: "", notes: "أخصائي صدرية"},
+  {id: 10, name: "د. معن حفار", specialty: "صدرية", icon: "🫁", phone: "0944366148", clinic_phone: "", address: "", notes: "أخصائي صدرية"},
+  {id: 11, name: "د. فاتح قشقش", specialty: "صدرية", icon: "🫁", phone: "0933165824", clinic_phone: "", address: "جانب مشفى الشهباء بحلب الجديدة", notes: "أخصائي صدرية"},
+  {id: 12, name: "د. فرج إيغو", specialty: "صدرية", icon: "🫁", phone: "0944287228", clinic_phone: "", address: "الإطفائية القديمة - شارع النيال الساعة 12. عيادة في مشفى الكلمة صباحاً", notes: "أخصائي صدرية"},
+  {id: 13, name: "د. ماهر طحان", specialty: "صدرية", icon: "🫁", phone: "0944246346", clinic_phone: "", address: "", notes: "أخصائي صدرية"},
+  {id: 14, name: "د. محمد وليد السنكري", specialty: "صدرية", icon: "🫁", phone: "", clinic_phone: "", address: "العزيزية - شارع يوسف العظمة", notes: "أخصائي داخلية صدرية"},
+  {id: 15, name: "د. مجد شيخ الغنامة", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0944388828", clinic_phone: "", address: "الفرقان - أول مفرق بعد دوار الصخرة عاليمين جنب جامع سعد الزعيم", notes: "أخصائي أذن وأنف وحنجرة"},
+  {id: 16, name: "د. قيصر منصور", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0933719794", clinic_phone: "", address: "", notes: "أخصائي أذن وأنف وحنجرة"},
+  {id: 17, name: "د. علي علبي", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0955949873", clinic_phone: "", address: "", notes: "أخصائي أذن وأنف وحنجرة"},
+  {id: 18, name: "د. جاسم كدرو", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0933684766", clinic_phone: "", address: "", notes: "أخصائي أذن وأنف وحنجرة"},
+  {id: 19, name: "د. أحمد بغدادي", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0944660640", clinic_phone: "", address: "", notes: "أخصائي أذن وأنف وحنجرة"},
+  {id: 20, name: "د. طارق دعاس", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0965356387", clinic_phone: "", address: "المحافظة - شارع مشفى الضبيط بعد المشفى بشوي عطرف التاني بتفتح من 2 ل 5", notes: "أخصائي أذن وأنف وحنجرة"},
+  {id: 21, name: "د. معن صليبي", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0944290650", clinic_phone: "212269356", address: "الجميلية - أول شارع اسكندرون - بناية العطري", notes: "أخصائي أذن أنف حنجرة وجراحة تنظيرية"},
+  {id: 22, name: "د. حكمت ضاشوالي", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "", clinic_phone: "2239431", phone2: "2242598", address: "حلب - مقابل مدرسة الفرانسيسكان", notes: "أخصائية أذن أنف حنجرة"},
+  {id: 23, name: "د. غادة شعار", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0934111758", phone2: "0943111758", clinic_phone: "", address: "حلب - أمام جامع الرحمن", notes: "أخصائية أذن أنف حنجرة"},
+  {id: 24, name: "د. حسن كنجو", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0944255777", clinic_phone: "", address: "حلب الجديدة", notes: "أخصائي أذن أنف حنجرة"},
+  {id: 25, name: "د. محمد نصوح الحلواني", specialty: "أذن وأنف وحنجرة", icon: "👂", phone: "0932852927", phone2: "0944366826", clinic_phone: "", address: "", notes: "أخصائي أذن أنف حنجرة"},
+  {id: 26, name: "د. محمد مرجان", specialty: "جراحة أطفال", icon: "👼", phone: "0944297004", clinic_phone: "", address: "", notes: "أخصائي جراحة أطفال"},
+  {id: 27, name: "د. محمد قاضي", specialty: "جراحة عصبية", icon: "🧠", phone: "0944422030", clinic_phone: "", address: "", notes: "أخصائي عصبية"},
+  {id: 28, name: "د. يوسف حنا", specialty: "جراحة عصبية", icon: "🧠", phone: "0933626993", clinic_phone: "", address: "", notes: "أخصائي جراحة عصبية"},
+  {id: 29, name: "د. محمد مقصود", specialty: "جراحة عصبية", icon: "🧠", phone: "", clinic_phone: "2112217", address: "عيادته: العزيزية - بناء سنتر العزيزية", notes: "أخصائي جراحة عصبية"},
+  {id: 30, name: "د. حسين الكنج", specialty: "جراحة قلبية", icon: "🫀", phone: "0944449916", clinic_phone: "", address: "الموكامبو - قبل جامع الروضة - نزلة دوار البولمان عاليمين", notes: "أخصائي جراحة قلبية"
+  },
+    {id: 31, name: "د. ابراهيم حديد", specialty: "جراحة بولية", icon: "🏥", phone: "0950070022", clinic_phone: "2261862", address: "الجميلية - جانب جامع الصديق - بناء حريتلي ط 1", notes: "أخصائي جراحة بولية"},
+  {id: 32, name: "د. محمد شريف", specialty: "جراحة بولية", icon: "🏥", phone: "0968711651", clinic_phone: "", address: "الجميلية", notes: "أخصائي جراحة بولية"},
+  {id: 33, name: "د. أحمد الحاج", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0949516898", clinic_phone: "", address: "", notes: "أخصائي جراحة عامة وتنظيرية"},
+  {id: 34, name: "د. عمار نيازي", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0933464658", clinic_phone: "", address: "", notes: "أخصائي جراحة عامة وتنظيرية"},
+  {id: 35, name: "د. قصي أيوب", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0944636286", clinic_phone: "", address: "", notes: "أخصائي جراحة عامة وتنظيرية"},
+  {id: 36, name: "د. عادل بساطة", specialty: "جراحة عامة", icon: "🏥", phone: "0944558188", clinic_phone: "", address: "", notes: "أخصائي جراحة عامة"},
+  {id: 37, name: "د. أغيد دانيال", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0943432167", clinic_phone: "", address: "الموكامبو، مركز العيادات الأوروبية", notes: "أخصائي جراحة عامة وتنظيرية"},
+  {id: 38, name: "د. حنان عاصي", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0932226181", clinic_phone: "2283535", address: "آخر نزلة أدونيس", notes: "أخصائية جراحة عامة وتنظيرية"},
+  {id: 39, name: "د. عبد المنعم قواس", specialty: "جراحة عامة", icon: "🏥", phone: "0956638437", clinic_phone: "", address: "", notes: "أخصائي جراحة عامة"},
+  {id: 40, name: "د. أحمد غزال", specialty: "جراحة عامة", icon: "🏥", phone: "0933574227", clinic_phone: "0933436223", address: "مقابل الباب الرئيسي لفندق شهبا حلب الميرديان - رقم عيادة نبض الحياة", notes: "أخصائي جراحة عامة"},
+  {id: 41, name: "د. بدر الدين عاصي", specialty: "جراحة عامة", icon: "🏥", phone: "0944477113", clinic_phone: "", address: "نزلة الجامعة", notes: "أخصائي جراحة عامة"},
+  {id: 42, name: "د. رولا الخلف", specialty: "جراحة عامة", icon: "🏥", phone: "0944417220", clinic_phone: "", address: "شارع سيف الدولة الرئيسي", notes: "أخصائية جراحة عامة"},
+  {id: 43, name: "د. عبد الله حمامي", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0944404201", clinic_phone: "2224300", address: "الجميلية مقابل مشفى فريشو", notes: "جراحة عامة وتنظيرية"},
+  {id: 44, name: "أ. د. حسن كيالي", specialty: "جراحة عامة", icon: "🏥", phone: "0944345180", clinic_phone: "0215222418", address: "حلب الجديدة - خلف مشفى الشهباء التخصصي", notes: "اختصاص جراحة عامة وكولونات بورد أميريكي - كندي"},
+  {id: 45, name: "د. عرين فهمي كلور", specialty: "جراحة عامة وتنظيرية", icon: "🏥", phone: "0944569735", clinic_phone: "2285974", phone2: "2285972", address: "الإسماعيلية - مقابل مشفى فريشو فوق صيدلية زينو", notes: "أخصائية جراحة عامة وتنظيرية"},
+  {id: 46, name: "د. ماهر أعرج", specialty: "جراحة عظمية", icon: "🦴", phone: "0932337786", clinic_phone: "0212261244", address: "", notes: "أخصائي جراحة عظمية"},
+  {id: 47, name: "د. هاني علوش", specialty: "جراحة عظمية", icon: "🦴", phone: "0988937098", clinic_phone: "2221131", address: "الميرديان ، مقابل باب مسبح فندق الميرديان", notes: "أخصائي جراحة عظمية"},
+  {id: 48, name: "د. مناف شربجي", specialty: "جراحة عظمية", icon: "🦴", phone: "0940634557", clinic_phone: "", address: "", notes: "أخصائي عظمية"},
+  {id: 49, name: "د. سعد محمد قصبجي", specialty: "جراحة عظمية", icon: "🦴", phone: "", clinic_phone: "2280235", address: "شارع الرازي - جانب مشفى الرسالة", notes: "أخصائي جراحة عظمية"},
+  {id: 50, name: "د. أمجد عبد الحي", specialty: "جراحة عظمية", icon: "🦴", phone: "0944297030", clinic_phone: "0212249473", address: "", notes: "أخصائي جراحة عظمية"},
+  {id: 51, name: "د. ممدوح زيتوني", specialty: "جراحة عظمية", icon: "🦴", phone: "0944409250", clinic_phone: "", address: "الجميلية", notes: "أخصائي جراحة عظمية"},
+  {id: 52, name: "د. عمار الفتوى", specialty: "جراحة عظمية", icon: "🦴", phone: "0967746972", clinic_phone: "", address: "", notes: "أخصائي جراحة عظمية"},
+  {id: 53, name: "د. محمد النصر", specialty: "جراحة أوعية", icon: "🏥", phone: "0957866747", clinic_phone: "", address: "", notes: "أخصائي جراحة أوعية"},
+  {id: 54, name: "د. محمد حمدان", specialty: "جراحة أوعية", icon: "🏥", phone: "", clinic_phone: "", address: "", notes: "أخصائي جراحة أوعية"},
+  {id: 55, name: "د. ميلاد زحلوق", specialty: "جراحة أوعية", icon: "🏥", phone: "", clinic_phone: "", address: "مقابل مشفى الرازي", notes: "أخصائي جراحة أوعية"},
+  {id: 56, name: "د. حسان الخطيب", specialty: "جراحة أوعية", icon: "🏥", phone: "0954660302", clinic_phone: "", address: "ضمن مشفى المارتيني", notes: "أخصائي جراحة أوعية"},
+  {id: 57, name: "د. مرتضى الراوي", specialty: "جراحة أوعية", icon: "🏥", phone: "", clinic_phone: "", address: "ضمن المشفى السوري", notes: "أخصائي جراحة أوعية"},
+  {id: 58, name: "د. صلاح قوجة", specialty: "جراحة أوعية", icon: "🏥", phone: "0944447200", clinic_phone: "0212211232", address: "ضمن مشفى الشهباء", notes: "أخصائي جراحة أوعية"},
+  {id: 59, name: "د. زاهر عبد العزيز", specialty: "جراحة أوعية", icon: "🏥", phone: "", clinic_phone: "", address: "الاسماعيلية عند فطائر هم هم", notes: "أخصائي جراحة أوعية"},
+  {id: 60, name: "د. لؤي عنبي", specialty: "جراحة أوعية", icon: "🏥", phone: "", clinic_phone: "", address: "الجميلية بناية العطري", notes: "أخصائي جراحة أوعية"},
+  {id: 61, name: "د. علي سريو", specialty: "أطفال", icon: "👼", phone: "0944241951", clinic_phone: "", address: "العبارة - فوق حلويات الصباغ ط1 مقابل مشفى الرازي", notes: "أخصائي أطفال"},
+  {id: 62, name: "د. محمد سعد شايب", specialty: "أطفال", icon: "👼", phone: "0967809767", clinic_phone: "", address: "جانب مشفى الرازي - شارع جمعية تنظيم الأسرة السورية", notes: "أخصائي أطفال"},
+  {id: 63, name: "د. ميس عبد الكريم القاسم", specialty: "أطفال", icon: "👼", phone: "0945635828", clinic_phone: "0212285003", address: "الجميلية - مقابل سلورة", notes: "أخصائية أطفال"},
+  {id: 64, name: "د. عبد الحي كنامة", specialty: "أطفال", icon: "👼", phone: "", clinic_phone: "2118522", address: "المنشية القديمة", notes: "أخصائي أطفال"},
+  {id: 65, name: "د. شذى قاوجي", specialty: "أطفال", icon: "👼", phone: "0944962090", clinic_phone: "5215108", address: "حلب جديدة جنوبي مفرق البيئة", notes: "أخصائية أطفال"},
+  {id: 66, name: "د. ريم حافظ خياطة", specialty: "أطفال", icon: "👼", phone: "0944781918", clinic_phone: "0215412759", address: "سيف الدولة عالشارع الرئيسي بين مفرق زينو ومفرق الدوحة", notes: "أخصائية أطفال"},
+  {id: 67, name: "د. منار العبد الله", specialty: "أطفال", icon: "👼", phone: "0994624787", phone2: "0947910684", clinic_phone: "", address: "", notes: "أخصائية أطفال - محاضرة في كلية الطب البشري - دكتوراه في طب الأطفال وحاصلة على البورد العربي"},
+  {id: 68, name: "د. هبة عدنان صيرفي", specialty: "أطفال", icon: "👼", phone: "0955762994", clinic_phone: "0965688762", phone2: "021268876", address: "عيادة بلسم / جامع الرحمن مقابل معهد النخبة", notes: "أخصائية طب أطفال ودكتوراه في أمراض الدم عند الأطفال"},
+  {id: 69, name: "د. محمد أنس بكداش", specialty: "أطفال", icon: "👼", phone: "0933663578", clinic_phone: "", address: "الفرقان - شارع الاكسبريس - جانب محل سبور شيك", notes: "بورد عربي في طب الاطفال"},
+  {id: 70, name: "د. مأمون فوزي النحوي", specialty: "أطفال", icon: "👼", phone: "", clinic_phone: "2263456", address: "مشفى المارتيني", notes: "أخصائي أطفال"},
+  {id: 71, name: "د. خالد خانجي", specialty: "أطفال", icon: "👼", phone: "0933685710", clinic_phone: "", address: "", notes: "أخصائي أطفال"},
+  {id: 72, name: "د. باسل معطي", specialty: "أطفال", icon: "👼", phone: "0999572921", clinic_phone: "", address: "", notes: "أخصائي أطفال"},
+  {id: 73, name: "د. أحمد جابر عزاوي", specialty: "أطفال", icon: "👼", phone: "0941503782", clinic_phone: "", address: "المارتيني - عيادات جمعية نماء جانب جامع الـ10 المبشرين بالجنة يومياً عدا الجمعة والسبت 10:30-12:30", notes: "اختصاصي طب أطفال - أمراض القلب"},
+  {id: 74, name: "د. خلدون شريف", specialty: "أطفال", icon: "👼", phone: "0933666410", clinic_phone: "2250797", address: "الميرديان", notes: "أخصائي أطفال"},
+  {id: 75, name: "د. عبد القادر برادعي", specialty: "أطفال", icon: "👼", phone: "0944440673", clinic_phone: "2277147", address: "جسر الرازي فوق مهروسة", notes: "أخصائي أطفال"},
+  {id: 76, name: "د. نهى قاضي", specialty: "أطفال", icon: "👼", phone: "0933564305", clinic_phone: "", address: "مشفى التوليد الخاص - سوق الانتاج", notes: "أخصائية أطفال"},
+  {id: 77, name: "د. دانية قواف", specialty: "أطفال", icon: "👼", phone: "", clinic_phone: "5224060", address: "بعد دوار الشفا - جانب كافيه تاج حلب", notes: "أخصائية في طب الأطفال والرضع وحديثي الولادة - رئيسة مركز الثلاسيميا وأمراض انحلالات الدم في حلب"},
+  {id: 78, name: "د. محمد الخطيب", specialty: "أطفال", icon: "👼", phone: "0933541767", clinic_phone: "", address: "الفرقان - عيادات شام التخصصية - مفرق سيرياتيل", notes: "أخصائي أطفال"},
+  {id: 79, name: "د. محمد ظهير سواس", specialty: "أطفال", icon: "👼", phone: "0933268140", clinic_phone: "2644480", address: "الفرقان - جانب جامع أهل بدر الكرام - أمام كرم واحد", notes: "أخصائي أطفال"},
+  {id: 80, name: "د. عبد الوهاب الشامي", specialty: "أطفال", icon: "👼", phone: "", clinic_phone: "2642103", address: "شارع النيل قرب بن العلبي", notes: "أخصائي أطفال"},
+  {id: 81, name: "د. محمد ظافر قلعجي", specialty: "أطفال", icon: "👼", phone: "0933595050", clinic_phone: "", address: "حلب السبيل - جانب مدرسة الفرانسيسكان", notes: "أخصائي أطفال ورضع"},
+  {id: 82, name: "د. خليل عبد الرحمن فاضل", specialty: "أطفال", icon: "👼", phone: "", clinic_phone: "0968948293", address: "حلب الجديدة - خلف مشفى الشهباء التخصصي أو الفرقان - مشفى حلب مشفى هنانو سابقاً", notes: "أخصائي أمراض الأطفال والرضع وحديثي الولادة مراقبة نمو - قصر القامة - لقاحات"},
+  {id: 83, name: "د. رشا نداف", specialty: "أطفال", icon: "👼", phone: "", clinic_phone: "2234727", address: "", notes: "أخصائية أطفال"},
+  {id: 84, name: "د. رياض أصفري", specialty: "بولية", icon: "🌟", phone: "0944731296", clinic_phone: "", address: "", notes: "أخصائي بولية"},
+  {id: 85, name: "د. سامي بيطار", specialty: "بولية", icon: "🌟", phone: "0944494610", clinic_phone: "", address: "", notes: "أخصائي بولية"},
+  {id: 86, name: "د. أمير ديري", specialty: "بولية", icon: "🌟", phone: "0944758459", clinic_phone: "", address: "", notes: "أخصائي بولية"},
+  {id: 87, name: "د. همام سكر", specialty: "بولية", icon: "🌟", phone: "0932247955", clinic_phone: "", address: "عيادة بمشفى حلب", notes: "أخصائي بولية"},
+  {id: 88, name: "د. عبد المهدي حمود", specialty: "نسائية وتوليد", icon: "🤰", phone: "0991939343", clinic_phone: "", address: "", notes: "أخصائي نسائية وتوليد"},
+  {id: 89, name: "د. حمدي نوفل", specialty: "نسائية وتوليد", icon: "🤰", phone: "0944847426", clinic_phone: "", address: "المحافظة - نزلة سوق الإنتاج", notes: "أخصائي نسائية وتوليد"},
+  {id: 90, name: "د. بتول الفقش", specialty: "نسائية وتوليد", icon: "🤰", phone: "0944449690", phone2: "0955841823", phone3: "0940583583", clinic_phone: "2264013", address: "سيف الدولة - خلف مشفى النحاس - مفرق شركة بطل للسيارات الدوام صباحي فقط", notes: "أخصائية نسائية وتوليد"},
+  {id: 91, name: "د. كندة كلاوي", specialty: "نسائية وتوليد", icon: "🤰", phone: "0988222529", clinic_phone: "213143010", address: "السكري - الساحة الخضرة", notes: "أخصائية نسائية وتوليد"},
+  {id: 92, name: "د. رحاب التنجي", specialty: "نسائية", icon: "🤰", phone: "0933567284", clinic_phone: "", address: "الفرقان - دوار الصخرة", notes: "أخصائية نسائية"},
+  {id: 93, name: "د. نور شامي", specialty: "نسائية", icon: "🤰", phone: "", clinic_phone: "2623636", address: "الفرقان خلف جامع اهل بدر الكرام", notes: "أخصائية نسائية"},
+  {id: 94, name: "د. روعة موالدي", specialty: "نسائية وتوليد", icon: "🤰", phone: "0944224442", clinic_phone: "2232499", address: "نزلة ادونيس أمام حلويات سحسول", notes: "أخصائية نسائية و توليد"},
+  {id: 95, name: "د. بشير مبيض", specialty: "هضمية", icon: "🌟", phone: "0993534614", clinic_phone: "", address: "", notes: "أخصائي هضمية"},
+  {id: 96, name: "د. زياد الجراد", specialty: "هضمية", icon: "🌟", phone: "0988666282", clinic_phone: "0933436223", address: "مقابل الباب الرئيسي لفندق شهبا حلب الميرديان - رقم عيادة نبض الحياة", notes: "أخصائي هضمية"},
+  {id: 97, name: "د. معن موسى", specialty: "هضمية", icon: "🌟", phone: "0933506400", clinic_phone: "212666313", address: "", notes: "أخصائي هضمية"},
+  {id: 98, name: "د. محمود ناصر", specialty: "هضمية", icon: "🌟", phone: "", clinic_phone: "2275675", address: "الجميلية - مقابل جامع الصديق", notes: "أخصائي هضمية"},
+  {id: 99, name: "د. محمود عيسى", specialty: "هضمية", icon: "🌟", phone: "0944270406", clinic_phone: "2261640", address: "الجميلية - شارع اسكندرون - ورا بناية العطري - بناية الاوقاف - ط2", notes: "أخصائي هضمية"},
+  {id: 100, name: "د. نبيل أنطاكي", specialty: "هضمية", icon: "🌟", phone: "0944223216", clinic_phone: "0212212663", address: "الجميلية مقابل مشفى فريشو", notes: "أخصائي هضمية"},
+  {id: 101, name: "د. ممدوح الخالد", specialty: "هضمية", icon: "🌟", phone: "0958352360", clinic_phone: "", address: "", notes: "أخصائي هضمية"},
+  {id: 102, name: "د. أسامة عطار", specialty: "هضمية", icon: "🌟", phone: "0944349865", clinic_phone: "", address: "", notes: "أخصائي هضمية"},
+  {id: 103, name: "د. إيمان دوارة", specialty: "هضمية", icon: "🌟", phone: "0955397564", clinic_phone: "", address: "جانب دوار الكرة جانب مشفى النحاس", notes: "أخصائية داخلية هضمية"},
+  {id: 104, name: "د. عمر فرهود", specialty: "هضمية", icon: "🌟", phone: "", clinic_phone: "0212283535", address: "نزلة أدونيس أمام سحسول جانب صيدلة الوليد", notes: "أخصائي داخلية هضمية"},
+  {id: 105, name: "د. وديع قاطرجي", specialty: "هضمية", icon: "🌟", phone: "0930684682", clinic_phone: "", address: "شارع نيال دوار السياسية بناية الدكتور فرج ايغو", notes: "أخصائي هضمية"},
+  {id: 106, name: "د. محمود عزيزة", specialty: "هضمية", icon: "🌟", phone: "0945828996", clinic_phone: "", address: "سيف الدولة - الشارع الرئيسي مقابل السوق المحلي", notes: "أخصائي هضمية"},
+  {id: 107, name: "د. أنور شموط", specialty: "أورام", icon: "🎗", phone: "0966410815", clinic_phone: "2230095", address: "العيادة بمحطة بغداد - مقابل أبو الهول", notes: "أخصائي أورام"},
+  {id: 108, name: "د. مؤيد ناصر", specialty: "أورام", icon: "🎗", phone: "0988409024", clinic_phone: "", address: "", notes: "أخصائي أورام"},
+  {id: 109, name: "د. غادة رستم", specialty: "أورام", icon: "🎗", phone: "0944316062", clinic_phone: "", address: "", notes: "أخصائية أورام"},
+  {id: 110, name: "د. زبيدة شعبوق", specialty: "أورام", icon: "🎗", phone: "0955836451", clinic_phone: "", address: "", notes: "أخصائية أورام"},
+  {id: 111, name: "د. حسان بنود", specialty: "طوارئ وتخدير", icon: "🌟", phone: "0944558894", clinic_phone: "", address: "", notes: "أخصائي طوارئ وتخدير"},
+  {id: 112, name: "د. رائعة دهان", specialty: "طوارئ وتخدير", icon: "🌟", phone: "0944280011", clinic_phone: "", address: "", notes: "أخصائية طوارئ وتخدير"},
+  {id: 113, name: "د. سامر سلوم", specialty: "قلبية", icon: "🫀", phone: "0944622611", clinic_phone: "", address: "", notes: "أخصائي قلبية"},
+  {id: 114, name: "د. علي قرم", specialty: "قلبية", icon: "🫀", phone: "0933200689", clinic_phone: "", address: "", notes: "أخصائي قلبية"},
+  {id: 115, name: "د. مصطفى الخياط", specialty: "قلبية", icon: "🫀", phone: "0933339039", clinic_phone: "", address: "أمام باب مشفى الرازي", notes: "أخصائي قلبية"},
+  {id: 116, name: "د. سامي حلاق", specialty: "قلبية", icon: "🫀", phone: "0944415504", clinic_phone: "", address: "الفرقان - جانب مكتبة الورد", notes: "أخصائي قلبية"},
+  {id: 117, name: "د. باسل شربتجي", specialty: "قلبية", icon: "🫀", phone: "0944435514", clinic_phone: "", address: "", notes: "أخصائي قلبية"},
+  {id: 118, name: "د. مجد عقيلي", specialty: "قلبية", icon: "🫀", phone: "0944772645", clinic_phone: "", address: "", notes: "أخصائي قلبية"},
+  {id: 119, name: "د. عمار كيالي", specialty: "عينية", icon: "👁", phone: "0947296310", clinic_phone: "215750435", address: "سيف الدولة - جانب جامع آمنة", notes: "أخصائي عينية"},
+  {id: 120, name: "د. أنس عبسي", specialty: "عينية", icon: "👁", phone: "0944462288", clinic_phone: "", address: "", notes: "أخصائي عينية"},
+  {id: 121, name: "د. محمد درويش", specialty: "عينية", icon: "👁", phone: "0944344210", clinic_phone: "", address: "الفرقان - شارع الاكسبريس", notes: "أخصائي عينية"}
+];
+
+function renderSpecialties() {
+  const specialties = [...new Set(doctorsData.map(d => d.specialty))];
+  const grid = document.getElementById('specialtiesGrid');
+  grid.innerHTML = specialties.map(spec => {
+    const doc = doctorsData.find(d => d.specialty === spec);
+    const count = doctorsData.filter(d => d.specialty === spec).length;
+    return `<div class="specialty-card" onclick="filterBySpecialty('${spec}')"><div class="icon">${doc.icon}</div><h3>${spec}</h3><p>${count} طبيب</p></div>`;
+  }).join('');
+}
+
+function renderDoctors(doctors, title = 'كل الأطباء') {
+  const list = document.getElementById('doctorsList');
+  const titleEl = document.getElementById('doctorsTitle');
+  titleEl.textContent = title;
+  if (doctors.length === 0) {
+    list.innerHTML = '<div class="no-results">لا يوجد أطباء مطابقين للبحث</div>';
+    return;
+  }
+  list.innerHTML = doctors.map(doc => `
+    <div class="doctor-card">
+      <h3>👤 ${doc.name}</h3>
+      <span class="badge">${doc.specialty} ${doc.icon}</span>
+      ${doc.notes ? `<p class="info">🔖 ${doc.notes}</p>` : ''}
+      ${doc.address ? `<p class="info">🔍 ${doc.address}</p>` : ''}
+      <div class="buttons">
+        ${doc.phone ? `<a href="tel:${doc.phone}" class="btn btn-call">📞 اتصال</a>` : ''}
+        ${doc.phone ? `<a href="https://wa.me/963${doc.phone.replace(/^0/, '')}" target="_blank" class="btn btn-whatsapp">💬 واتساب</a>` : ''}
+      </div>
+      ${doc.clinic_phone ? `<a href="tel:${doc.clinic_phone}" class="btn btn-secondary">📞 رقم العيادة: ${doc.clinic_phone}</a>` : ''}
+      ${doc.phone2 ? `<a href="tel:${doc.phone2}" class="btn btn-secondary">📞 رقم ثاني: ${doc.phone2}</a>` : ''}
+    </div>
+  `).join('');
+}
+
+function filterBySpecialty(specialty) {
+  const filtered = doctorsData.filter(d => d.specialty === specialty);
+  renderDoctors(filtered, `أطباء ${specialty}`);
+  window.scrollTo({ top: document.getElementById('doctorsTitle').offsetTop - 20, behavior: 'smooth' });
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  const query = e.target.value.trim();
+  if (query === '') {
+    renderDoctors(doctorsData);
+    return;
+  }
+  const results = doctorsData.filter(d => 
+    d.name.includes(query) || 
+    d.specialty.includes(query) ||
+    (d.address && d.address.includes(query))
+  );
+  renderDoctors(results, `نتائج البحث: ${query}`);
+});
+
+renderSpecialties();
+renderDoctors(doctorsData);
+</script>
+</body>
+</html>
